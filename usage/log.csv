@@ -13,3 +13,4 @@ logged_at_utc,doc_date,ticker,name,verdict,data_source,slug
 2026-11-30T15:10:56Z,2026-11-27,GBPUSD,British Pound / US Dollar,NEUTRAL,Free feed (GBPUSD=X),Technical_Takes_GBPUSD_2026-11-27
 2026-12-03T12:46:12Z,2026-12-02,NOW,ServiceNow,BEARISH,Free feed (NOW),Technical_Takes_Multi_NOW_ORCL_RMS_NOVOB_INTU_MELI_RHM_2026-12-03
 2026-12-03T12:46:15Z,2026-12-02,ORCL,Oracle,BEARISH,Free feed (ORCL),Technical_Takes_Multi_NOW_ORCL_RMS_NOVOB_INTU_MELI_RHM_2026-12-03
+2026-12-03T12:46:17Z,2026-12-02,RMS,Herm&egrave;s,BEARISH,Free feed (RMS.PA),Technical_Takes_Multi_NOW_ORCL_RMS_NOVOB_INTU_MELI_RHM_2026-12-03
