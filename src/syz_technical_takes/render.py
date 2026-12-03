@@ -654,7 +654,7 @@ def build_chart1(SRC, OUTPNG, NO_RS=False, OVERLAYS=None, HEIGHT_MM=128, HIDE_TA
 
 
 
-def build_chart2(SRC, OUTPNG, YEARS=4, RED_BARS=()):
+def build_chart2(SRC, OUTPNG, YEARS=4, RED_BARS=(), HEIGHT_MM=128):
     """Page-2 chart + the mechanical signal dict (also written as JSON)."""
     for f in FONT_DIR.glob("NunitoSans-*.ttf"):
         font_manager.fontManager.addfont(str(f))
@@ -687,7 +687,7 @@ def build_chart2(SRC, OUTPNG, YEARS=4, RED_BARS=()):
 
 
     MM = 1 / 25.4
-    fig = plt.figure(figsize=(191 * MM, 128 * MM), dpi=300)
+    fig = plt.figure(figsize=(191 * MM, HEIGHT_MM * MM), dpi=300)
     ax = fig.add_axes([0.006, 0.072, 0.922, 0.918])
     for s in ax.spines.values():
         s.set_color("#b9c2d0"); s.set_linewidth(0.6)

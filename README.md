@@ -80,6 +80,17 @@ rawK(99) = 100 · (Close − min(Low, 99)) / (max(High, 99) − min(Low, 99))
 The 99 / 25 / 25 constants and the 146-bar warm-up are fitted, not guessed — see
 `src/syz_technical_takes/indicators.py`.
 
+## Multi-security documents
+
+`syz-tt multi --config <config.json>` builds one PDF for several securities: a cover with
+the summary (navy synthesis box, verdict chips, a SECURITIES IN THIS ISSUE table with
+sparklines, verdict, trend, relative-strength and mechanical-signal badges), one page per
+security (verdict box with two 3-line paragraphs and the levels row, chart 1, the
+mechanical BREAKOUT & MOMENTUM SIGNALS box, chart 2), then the disclaimer. Securities are
+ordered Bullish → Neutral → Bearish. Fetch each security with `syz-tt fetch --run-dir`
+first; see `src/syz_technical_takes/multi.py` for the config keys. Every security is
+recorded in the usage log.
+
 ## Usage log and monthly report
 
 Every `syz-tt build` appends one row to `usage/log.csv` on the repo's **`usage-log`**
@@ -118,6 +129,7 @@ src/syz_technical_takes/
   indicators.py   synthesize the Bloomberg workbook (+ the decoded %DS/%DSS stochastic)
   analytics.py    the §7 verdict inputs (slopes, 50/200 cross, band-break signal, …)
   render.py       the Syz renderer: spec → the 3-page PDF
+  multi.py        multi-security document (cover + one page per security)
   usage.py        the usage log (usage-log branch) and the monthly usage report
   dashboard/      the usage dashboard page (claude.ai Dashboard artifact)
   cli.py          syz-tt: fetch · analyze · build · schema · usage-log · usage-report

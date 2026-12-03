@@ -143,6 +143,26 @@ def cmd_build(a):
            "log": log.strip()})
 
 
+# ---------------------------------------------------------------- multi
+def cmd_multi(a):
+    """Multi-security document: cover + one page per security + disclaimer."""
+    from . import multi
+    cfg = json.loads(Path(a.config).read_text())
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        pdf, checks = multi.build(cfg)
+    logged = []
+    if not a.no_log:
+        for s in cfg["securities"]:
+            row = usage.row_from_spec({"slug": cfg["slug"], "strip": s.get("short", ""),
+                                       "verdict": s["verdict"]},
+                                      usage.read_provenance(s["xlsx"]))
+            row.update(ticker=s["tag"], name=s.get("short", s["tag"]),
+                       doc_date=cfg.get("doc_date", row["doc_date"]))
+            logged.append(usage.record(row).get("status"))
+    _emit({"pdf": str(pdf), "checks": checks, "usage_log": logged})
+
+
 # ---------------------------------------------------------------- usage
 def cmd_usage_log(a):
     repo = usage.repo_root(Path(__file__).resolve().parent) or usage.repo_root()
@@ -231,6 +251,11 @@ def main(argv=None):
     b.add_argument("--font-dir")
     b.add_argument("--no-log", action="store_true", help="do not record this build in the usage log")
     b.set_defaults(fn=cmd_build)
+
+    mu = sub.add_parser("multi", help="multi-security document from a JSON config")
+    mu.add_argument("--config", required=True)
+    mu.add_argument("--no-log", action="store_true")
+    mu.set_defaults(fn=cmd_multi)
 
     ul = sub.add_parser("usage-log", help="push usage rows still waiting locally")
     ul.set_defaults(fn=cmd_usage_log)
