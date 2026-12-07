@@ -19,3 +19,4 @@ logged_at_utc,doc_date,ticker,name,verdict,data_source,slug
 2026-12-03T12:46:23Z,2026-12-02,MELI34,MercadoLibre,BEARISH,Free feed (MELI34.SA),Technical_Takes_Multi_NOW_ORCL_RMS_NOVOB_INTU_MELI_RHM_2026-12-03
 2026-12-03T12:46:25Z,2026-12-02,RHM,Rheinmetall,BEARISH,Free feed (RHM.DE),Technical_Takes_Multi_NOW_ORCL_RMS_NOVOB_INTU_MELI_RHM_2026-12-03
 2026-12-03T14:12:44Z,2026-12-02,NVDA,Nvidia,BEARISH,Free feed (NVDA),Technical_Takes_NVDA_2026-12-02
+2026-12-07T13:25:09Z,2026-12-07,BYD,BYD,BEARISH,Free feed (1211.HK),Technical_Takes_Multi_BYD_DIDI_2026-12-07
