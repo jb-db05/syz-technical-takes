@@ -115,6 +115,7 @@ def build(cfg):
     years = cfg.get("years", 2)
 
     pages, rows, checks = [], [], {"pages": {}, "warnings": []}
+    cover_targets = {}          # "__T_<TAG>__" in cover_text -> that security's implied target
     for k, s in enumerate(secs):
         page_no = k + 2
         R.DECIMALS = s.get("decimals", 1)
@@ -144,6 +145,7 @@ def build(cfg):
                 f"first close {'above' if tg.get('direction','up')=='up' else 'below'} {R.pf(bt['level'])} "
                 f"on {bt['bar']:%d %b %Y}; bandwidth {bt['bandwidth']*100:.2f}% -> {target_str}")
             analysis = [a.replace("__TARGET__", target_str) for a in analysis]
+            cover_targets[f"__T_{tag}__"] = target_str
 
         sk, slabel, sig_html = R.page2_comment({"chart2_path": p2, "last": s["last"]})
         lv = (f'<div class="lv"><span class="k">LAST</span><span class="v">{s["last"]}</span></div>'
@@ -182,6 +184,9 @@ def build(cfg):
     <div>{_badge(sk, slabel)}<span class="sub">mechanical</span></div>
   </div>""")
 
+    cover_text = cfg["cover_text"]
+    for k_, v_ in cover_targets.items():
+        cover_text = cover_text.replace(k_, v_)
     counts = {v: sum(1 for s in secs if s["verdict"] == v) for v in ("BULLISH", "NEUTRAL", "BEARISH")}
     chips = "".join(f'<span class="chip" style="background:{R.VERDICT_COLOR[v]}">{n} {v}</span>'
                     for v, n in counts.items())
@@ -199,7 +204,7 @@ def build(cfg):
   </div>
   <div class="vbox" style="--vc:{R.VERDICT_COLOR['NEUTRAL']}">
     <div class="vhead"><p class="vhl">{cfg['cover_headline']}</p></div>
-    <p>{cfg['cover_text']}</p>
+    <p>{cover_text}</p>
     <div class="chips">{chips}</div>
   </div>
   <p class="tbl-ttl">SECURITIES IN THIS ISSUE</p>
